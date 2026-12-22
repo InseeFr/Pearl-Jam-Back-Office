@@ -41,13 +41,27 @@ public class SurveyUnitClosingViewModelMapper {
                 buildInterviewerLabel(projection),
                 projection.getInterviewerId(),
                 projection.getSsech(),
-                projection.getAddressL6().substring(0, 2),
-                projection.getAddressL6().substring(6),
+                extractDepartment(projection.getAddressL6()),
+                extractTown(projection.getAddressL6()),
                 computeIdentificationState(projection),
                 contactOutcome,
                 questionnaireState,
                 projection.getClosingCauseType()
         );
+    }
+
+    private static String extractDepartment(String addressL6) {
+        if (addressL6 == null || addressL6.length() < 2) {
+            return null;
+        }
+        return addressL6.substring(0, 2);
+    }
+
+    private static String extractTown(String addressL6) {
+        if (addressL6 == null || addressL6.length() < 6) {
+            return null;
+        }
+        return addressL6.substring(6);
     }
 
     private String buildInterviewerLabel(ClosableSurveyUnitView projection) {

@@ -88,4 +88,47 @@ class SurveyUnitClosingViewModelMapperTest {
         assertEquals(IdentificationState.ONGOING, result.identificationState());
     }
 
+    @Test
+    void should_extract_departement_and_city_from_address_l6() {
+        when(surveyUnit.getId()).thenReturn("id1");
+
+        var result = mapper.map(surveyUnit, Map.of(), Map.of());
+
+        assertEquals("75", result.departement());
+        assertEquals("PARIS", result.city());
+    }
+
+    @Test
+    void should_return_null_departement_and_city_when_address_l6_is_null() {
+        when(surveyUnit.getId()).thenReturn("id1");
+        when(surveyUnit.getAddressL6()).thenReturn(null);
+
+        var result = mapper.map(surveyUnit, Map.of(), Map.of());
+
+        assertNull(result.departement());
+        assertNull(result.city());
+    }
+
+    @Test
+    void should_return_null_departement_and_city_when_address_l6_is_too_short() {
+        when(surveyUnit.getId()).thenReturn("id1");
+        when(surveyUnit.getAddressL6()).thenReturn("7");
+
+        var result = mapper.map(surveyUnit, Map.of(), Map.of());
+
+        assertNull(result.departement());
+        assertNull(result.city());
+    }
+
+    @Test
+    void should_return_departement_and_null_city_when_address_l6_has_no_city() {
+        when(surveyUnit.getId()).thenReturn("id1");
+        when(surveyUnit.getAddressL6()).thenReturn("75001");
+
+        var result = mapper.map(surveyUnit, Map.of(), Map.of());
+
+        assertEquals("75", result.departement());
+        assertNull(result.city());
+    }
+
 }
